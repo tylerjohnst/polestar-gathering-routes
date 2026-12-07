@@ -26,7 +26,8 @@ for _, route in ipairs(ns.Routes) do
 		local closing = i > #route.points
 		local point = route.points[closing and 1 or i]
 		steps[i] = {
-			title = closing and "Return to circuit start" or ("%s area %d/%d"):format(profession, i, #route.points),
+			title = closing and ("Return to %s"):format(route.startName or "circuit start")
+				or (i == 1 and route.startName or ("%s area %d/%d"):format(profession, i, #route.points)),
 			note = closing and "Circuit complete. Restart this guide to repeat."
 				or ((profession == "Herbalism" and "Gather visible herbs" or "Mine visible veins")
 					.. " along the circuit. These are approximate farming areas, not guaranteed spawns."
@@ -34,7 +35,8 @@ for _, route in ipairs(ns.Routes) do
 						and " Best-effort coordinates; not verified on foot."
 						or " Uncalibrated map alignment; check placement before following.") or "")),
 			goals = { {
-				t = "goto", text = closing and "Circuit start" or ("Gathering area %d"):format(i),
+				t = "goto", text = closing and (route.startName or "Circuit start")
+				or (i == 1 and route.startName or ("Gathering area %d"):format(i)),
 				map = route.map, x = point.x, y = point.y, f = route.frame, r = point.radius,
 			} },
 		}
